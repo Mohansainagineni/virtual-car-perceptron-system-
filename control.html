@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Self Driving UI</title>
+
+<style>
+
+body{
+margin:0;
+background:#0f172a;
+font-family:Segoe UI;
+display:flex;
+justify-content:center;
+padding:40px;
+color:white;
+}
+
+/* GRID LAYOUT */
+
+.panel{
+width:900px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+/* CARDS */
+
+.card{
+background:#1e293b;
+padding:18px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,.4);
+min-height:120px;
+}
+
+/* FULL WIDTH CARD (PAUSE) */
+
+.card:first-child{
+grid-column:span 2;
+}
+
+/* BUTTONS */
+
+.pause{
+background:linear-gradient(90deg,#9333ea,#7c3aed);
+border:none;
+width:100%;
+padding:14px;
+border-radius:10px;
+color:white;
+font-size:16px;
+}
+
+h3{
+margin-top:0;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+margin-top:8px;
+background:#374151;
+color:white;
+cursor:pointer;
+font-size:14px;
+}
+
+button:hover{
+background:#2563eb;
+}
+
+/* SPEED GRID */
+
+.speed-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.active{
+background:#2563eb;
+}
+
+.sensor{
+background:#0891b2;
+}
+
+.orange{
+background:#ea580c;
+}
+
+.ai{
+background:#065f46;
+}
+
+.alert{
+background:#7c2d12;
+padding:8px;
+border-radius:6px;
+margin-top:6px;
+}
+
+/* STATS */
+
+.stat{
+display:flex;
+justify-content:space-between;
+margin-top:8px;
+}
+
+.blue{color:#60a5fa;}
+.red{color:#ef4444;}
+.yellow{color:#facc15;}
+.purple{color:#a855f7;}
+
+.hint{
+opacity:.6;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<!-- 1️⃣ FULL WIDTH -->
+<div class="card">
+<button class="pause">⏸ Pause</button>
+</div>
+
+<!-- 2️⃣ -->
+<div class="card">
+
+<h3>⚡ Speed Control</h3>
+
+<div class="speed-grid">
+<button>10</button>
+<button>15</button>
+<button>20</button>
+<button class="active">25</button>
+<button>30</button>
+<button>40</button>
+<button>50</button>
+<button>60</button>
+</div>
+
+</div>
+
+<!-- 3️⃣ -->
+<div class="card">
+
+<button>⚡ Manual Mode</button>
+<button class="sensor">📡 Sensors ON</button>
+
+<p class="hint">Use ← → arrow keys</p>
+
+</div>
+
+<!-- 4️⃣ -->
+<div class="card">
+
+<h3>Traffic Density</h3>
+
+<button>Low Traffic</button>
+<button class="orange">Medium Traffic</button>
+<button>High Traffic</button>
+
+</div>
+
+<!-- 5️⃣ -->
+<div class="card">
+
+<h3>Add Obstacles</h3>
+
+<button>Barricade 🛑</button>
+<button>Animal 🐐</button>
+<button>Person 🚶</button>
+<button>Cone ⚠️</button>
+
+<button class="orange">Add to Road</button>
+
+</div>
+
+<!-- 6️⃣ -->
+<div class="card ai">
+
+<h3>📡 AI Decision System</h3>
+
+<div class="alert">✖ TRAFFIC COLLISION!</div>
+<div class="alert">✖ TRAFFIC COLLISION!</div>
+<div class="alert">✖ TRAFFIC COLLISION!</div>
+<div class="alert">✖ TRAFFIC COLLISION!</div>
+
+</div>
+
+<!-- 7️⃣ -->
+<div class="card">
+
+<div class="stat">
+<span>Distance:</span>
+<span class="blue">2554.3 km</span>
+</div>
+
+<div class="stat">
+<span>Accidents:</span>
+<span class="red">171</span>
+</div>
+
+<div class="stat">
+<span>Obstacles:</span>
+<span class="yellow">0</span>
+</div>
+
+<div class="stat">
+<span>Traffic:</span>
+<span class="purple">6</span>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

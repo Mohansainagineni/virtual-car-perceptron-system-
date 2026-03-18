@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Start Vehicle</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70") center/cover no-repeat;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+top:0;
+left:0;
+}
+
+.container{
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:42px;
+margin-bottom:20px;
+}
+
+input{
+padding:12px;
+font-size:18px;
+border:none;
+border-radius:6px;
+width:240px;
+}
+
+button{
+margin-top:20px;
+padding:14px 35px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#2563eb;
+}
+
+.car{
+margin-top:60px;
+width:500px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>🚗 Enter Vehicle ID</h1>
+
+<input id="carId" placeholder="Enter Car ID">
+
+<br>
+
+<button onclick="startCar()">Start Now</button>
+
+<br><br>
+
+<img class="car"
+src="sports car.png">
+
+</div>
+
+<script>
+
+function startCar(){
+
+let id=document.getElementById("carId").value
+
+if(id==""){
+alert("Please enter Car ID")
+return
+}
+
+window.location.href="4 cards.html"
+
+}
+
+</script>
+
+</body>
+</html>

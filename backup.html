@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Self Driving Simulator</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+.title{
+text-align:center;
+font-size:28px;
+margin:20px;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:30px;
+}
+
+canvas{
+background:#334155;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">🚙 AI Self-Driving Simulator</div>
+
+<div class="container">
+<canvas id="road" width="320" height="600"></canvas>
+</div>
+
+<script>
+
+const canvas=document.getElementById("road")
+const ctx=canvas.getContext("2d")
+
+let speed=3
+
+const lanes=[100,150,200]
+
+class PlayerCar{
+
+constructor(){
+this.lane=1
+this.width=30
+this.height=50
+this.y=500
+}
+
+get x(){
+return lanes[this.lane]
+}
+
+draw(){
+
+ctx.fillStyle="cyan"
+ctx.fillRect(this.x,this.y,this.width,this.height)
+
+ctx.fillStyle="white"
+ctx.fillRect(this.x+5,this.y+5,20,10)
+
+}
+
+avoidObstacles(){
+
+trafficCars.forEach(car=>{
+
+if(
+Math.abs(car.y-this.y)<80 &&
+car.lane===this.lane
+){
+
+if(this.lane>0) this.lane--
+else if(this.lane<2) this.lane++
+
+}
+
+})
+
+}
+
+}
+
+class TrafficCar{
+
+constructor(lane,y,color){
+this.lane=lane
+this.y=y
+this.color=color
+this.width=30
+this.height=50
+}
+
+get x(){
+return lanes[this.lane]
+}
+
+update(){
+
+this.y+=speed
+
+if(this.y>650){
+this.y=-100
+this.lane=Math.floor(Math.random()*3)
+}
+
+}
+
+draw(){
+
+ctx.fillStyle=this.color
+ctx.fillRect(this.x,this.y,this.width,this.height)
+
+}
+
+}
+
+class Tree{
+
+constructor(x,y){
+this.x=x
+this.y=y
+}
+
+update(){
+this.y+=speed
+if(this.y>620) this.y=-50
+}
+
+draw(){
+
+ctx.fillStyle="brown"
+ctx.fillRect(this.x+7,this.y+20,6,20)
+
+ctx.fillStyle="green"
+ctx.beginPath()
+ctx.arc(this.x+10,this.y+10,15,0,Math.PI*2)
+ctx.fill()
+
+}
+
+}
+
+class Human{
+
+constructor(x,y){
+this.x=x
+this.y=y
+}
+
+update(){
+this.y+=speed
+if(this.y>620) this.y=-40
+}
+
+draw(){
+
+ctx.fillStyle="yellow"
+ctx.fillRect(this.x,this.y,8,18)
+
+ctx.beginPath()
+ctx.arc(this.x+4,this.y-5,5,0,Math.PI*2)
+ctx.fill()
+
+}
+
+}
+
+class SpeedBreaker{
+
+constructor(y){
+this.y=y
+}
+
+update(){
+this.y+=speed
+if(this.y>620) this.y=-200
+}
+
+draw(){
+
+ctx.fillStyle="black"
+ctx.fillRect(80,this.y,160,10)
+
+ctx.fillStyle="yellow"
+
+for(let i=80;i<240;i+=20){
+ctx.fillRect(i,this.y,10,10)
+}
+
+}
+
+}
+
+class SpeedBoard{
+
+constructor(y){
+this.y=y
+}
+
+update(){
+this.y+=speed
+if(this.y>620) this.y=-300
+}
+
+draw(){
+
+ctx.fillStyle="white"
+ctx.fillRect(270,this.y,30,30)
+
+ctx.strokeStyle="red"
+ctx.strokeRect(270,this.y,30,30)
+
+ctx.fillStyle="black"
+ctx.font="12px Arial"
+ctx.fillText("40",275,this.y+20)
+
+}
+
+}
+
+const player=new PlayerCar()
+
+const trafficCars=[
+new TrafficCar(0,100,"purple"),
+new TrafficCar(1,300,"green"),
+new TrafficCar(2,200,"blue")
+]
+
+const trees=[]
+for(let i=0;i<6;i++){
+trees.push(new Tree(20,i*100))
+trees.push(new Tree(290,i*120))
+}
+
+const humans=[]
+for(let i=0;i<4;i++){
+humans.push(new Human(40,i*150))
+}
+
+const bumps=[
+new SpeedBreaker(150),
+new SpeedBreaker(350)
+]
+
+const boards=[
+new SpeedBoard(200),
+new SpeedBoard(500)
+]
+
+function drawRoad(){
+
+ctx.fillStyle="#16a34a"
+ctx.fillRect(0,0,60,600)
+
+ctx.fillRect(260,0,60,600)
+
+ctx.fillStyle="#334155"
+ctx.fillRect(60,0,200,600)
+
+ctx.fillStyle="#facc15"
+ctx.fillRect(60,0,5,600)
+ctx.fillRect(255,0,5,600)
+
+ctx.strokeStyle="white"
+ctx.lineWidth=2
+
+ctx.beginPath()
+ctx.moveTo(160,0)
+ctx.lineTo(160,600)
+ctx.stroke()
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,320,600)
+
+drawRoad()
+
+trees.forEach(t=>{
+t.update()
+t.draw()
+})
+
+humans.forEach(h=>{
+h.update()
+h.draw()
+})
+
+boards.forEach(b=>{
+b.update()
+b.draw()
+})
+
+bumps.forEach(b=>{
+b.update()
+b.draw()
+})
+
+trafficCars.forEach(c=>{
+c.update()
+c.draw()
+})
+
+player.avoidObstacles()
+player.draw()
+
+requestAnimationFrame(animate)
+
+}
+
+animate()
+
+</script>
+
+</body>
+</html>

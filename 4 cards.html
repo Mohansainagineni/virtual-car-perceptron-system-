@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Driving Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+/* Title */
+
+.title{
+text-align:center;
+font-size:28px;
+padding:20px;
+}
+
+/* Grid Layout */
+
+.dashboard{
+
+display:grid;
+grid-template-columns:2fr 1fr;
+grid-template-rows:420px 320px;
+gap:20px;
+padding:20px;
+
+}
+
+/* Cards */
+
+.card{
+background:#1e293b;
+border-radius:12px;
+padding:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.4);
+}
+
+/* Canvas Card */
+
+canvas{
+background:#334155;
+border-radius:10px;
+}
+
+/* Status values */
+
+.stat{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+font-size:16px;
+}
+
+.green{color:#22c55e;}
+.yellow{color:#facc15;}
+.red{color:#ef4444;}
+.blue{color:#60a5fa;}
+
+/* History log */
+
+.log{
+background:#111827;
+padding:8px;
+margin-top:6px;
+border-radius:6px;
+font-size:14px;
+}
+.road-box{
+height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#334155;
+border-radius:10px;
+}
+
+.startBtn{
+padding:18px 40px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+}
+
+.startBtn:hover{
+background:#2563eb;
+transform:scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="title">🚙 AI Self Driving Dashboard</div>
+
+<div class="dashboard">
+
+<!-- CARD 1 -->
+<div class="card">
+
+<h3>Road Simulation</h3>
+
+<div class="road-box">
+
+<button class="startBtn" onclick="startSimulation()">
+🚗 Start Now
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+
+<h3>Speed & Status</h3>
+
+<div class="stat">
+<span>Speed:</span>
+<span class="green">35 km/h</span>
+</div>
+
+<div class="stat">
+<span>Speed Limit:</span>
+<span class="yellow">40 km/h</span>
+</div>
+
+<div class="stat">
+<span>Traffic:</span>
+<span class="blue">Moderate</span>
+</div>
+
+<div class="stat">
+<span>System Status:</span>
+<span class="green">AI Active</span>
+</div>
+
+<div class="stat">
+<span>Collision Risk:</span>
+<span class="red">Low</span>
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+
+<h3>History</h3>
+
+<div class="log">✔ Speed adjusted to 30 km/h</div>
+<div class="log">⚠ Traffic detected</div>
+<div class="log">✔ Lane changed</div>
+<div class="log">⚠ Obstacle avoided</div>
+<div class="log">✔ Safe driving maintained</div>
+
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+
+<h3>Visualization</h3>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+/* Example visualization */
+
+const ctx=document.getElementById("chart")
+
+new Chart(ctx,{
+type:"line",
+data:{
+labels:["1","2","3","4","5","6","7"],
+datasets:[{
+label:"Speed",
+data:[20,25,30,35,28,32,38],
+borderColor:"#3b82f6",
+tension:.4
+}]
+},
+options:{
+plugins:{
+legend:{labels:{color:"white"}}
+},
+scales:{
+x:{ticks:{color:"white"}},
+y:{ticks:{color:"white"}}
+}
+}
+})
+function startSimulation(){
+
+window.location.href="canvas.html"
+
+}
+</script>
+
+</body>
+</html>

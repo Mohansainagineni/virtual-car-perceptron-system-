@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Self Driving Car Simulator</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI, Arial;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+
+/* Background image */
+background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70") no-repeat center center/cover;
+}
+
+/* Dark overlay */
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.container{
+position:relative;
+max-width:700px;
+padding:40px;
+z-index:2;
+}
+
+h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+opacity:0.9;
+}
+
+button{
+margin-top:30px;
+padding:15px 40px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#2563eb;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>🚙 AI Self-Driving Car Simulator</h1>
+
+<p>
+This project demonstrates an intelligent self-driving vehicle system capable of 
+detecting obstacles, responding to traffic conditions, following speed limits, 
+and making autonomous driving decisions in real-time.  
+The simulator visualizes AI navigation, traffic interactions, pedestrians, 
+and road safety mechanisms.
+</p>
+
+<button onclick="startProject()">Start Now</button>
+
+</div>
+
+<script>
+
+function startProject(){
+
+/* change this to your simulator file name */
+window.location.href="animation.html"
+
+}
+
+</script>
+
+</body>
+</html>
